@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service Scheduler</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true"></span><div><h1>Service Scheduler</h1><p>Workshop booking, live</p></div></div>
+    <label class="field">Dealership <select id="dealership"></select></label>
+  </header>
+
+  <main>
+    <form id="search" class="panel booking">
+      <fieldset><legend>Vehicle</legend><div id="vehicle" class="cards"></div></fieldset>
+      <fieldset><legend>Service</legend><div id="service" class="cards"></div></fieldset>
+      <fieldset><legend>Day</legend>
+        <div id="days" class="days"></div>
+        <label class="field">Or pick a date <input id="date" type="date" required></label>
+      </fieldset>
+    </form>
+
+    <div class="content">
+      <p id="message" role="status" aria-live="polite" hidden></p>
+
+      <section class="panel" aria-labelledby="slots-title">
+        <div class="panel-head">
+          <h2 id="slots-title">Pick a start time</h2>
+          <button id="race" type="button" class="primary">Race both cars</button>
+        </div>
+        <div id="slots"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="board-title">
+        <div class="panel-head">
+          <h2 id="board-title">Workshop board</h2>
+          <p id="load" class="muted"></p>
+        </div>
+        <div class="scroll"><div id="board"></div></div>
+      </section>
+
+      <section class="panel" aria-labelledby="mine-title">
+        <h2 id="mine-title">Your appointments</h2>
+        <ul id="appointments"></ul>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,935 @@
+openapi: 3.1.0
+info:
+  title: Unified Service Scheduler
+  version: 0.1.0
+components:
+  schemas: {}
+paths:
+  /appointments:
+    post:
+      summary: Book a service appointment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+                - dealershipId
+                - customerId
+                - vehicleId
+                - serviceTypeId
+                - startTime
+              properties:
+                dealershipId:
+                  type: string
+                  format: uuid
+                customerId:
+                  type: string
+                  format: uuid
+                vehicleId:
+                  type: string
+                  format: uuid
+                serviceTypeId:
+                  type: string
+                  format: uuid
+                startTime:
+                  type: string
+                  description: ISO 8601 with an offset, e.g. 2027-01-11T09:00:00+01:00
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 200
+          in: header
+          name: idempotency-key
+          required: false
+          description: Repeating a request with the same key returns the first appointment
+      responses:
+        "200":
+          description: Replay of an earlier request with this key
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - id
+                  - dealershipId
+                  - customerId
+                  - vehicleId
+                  - serviceTypeId
+                  - technicianId
+                  - bayId
+                  - startTime
+                  - endTime
+                  - status
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  dealershipId:
+                    type: string
+                    format: uuid
+                  customerId:
+                    type: string
+                    format: uuid
+                  vehicleId:
+                    type: string
+                    format: uuid
+                  serviceTypeId:
+                    type: string
+                    format: uuid
+                  technicianId:
+                    type: string
+                    format: uuid
+                  bayId:
+                    type: string
+                    format: uuid
+                  startTime:
+                    type: string
+                    format: date-time
+                  endTime:
+                    type: string
+                    format: date-time
+                  status:
+                    type: string
+                    enum:
+                      - CONFIRMED
+                      - CANCELLED
+                description: Replay of an earlier request with this key
+        "201":
+          description: Appointment confirmed
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - id
+                  - dealershipId
+                  - customerId
+                  - vehicleId
+                  - serviceTypeId
+                  - technicianId
+                  - bayId
+                  - startTime
+                  - endTime
+                  - status
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  dealershipId:
+                    type: string
+                    format: uuid
+                  customerId:
+                    type: string
+                    format: uuid
+                  vehicleId:
+                    type: string
+                    format: uuid
+                  serviceTypeId:
+                    type: string
+                    format: uuid
+                  technicianId:
+                    type: string
+                    format: uuid
+                  bayId:
+                    type: string
+                    format: uuid
+                  startTime:
+                    type: string
+                    format: date-time
+                  endTime:
+                    type: string
+                    format: date-time
+                  status:
+                    type: string
+                    enum:
+                      - CONFIRMED
+                      - CANCELLED
+                description: Appointment confirmed
+        "400":
+          description: Default Response
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                required:
+                  - type
+                  - title
+                  - status
+                  - code
+                  - requestId
+                properties:
+                  type:
+                    type: string
+                  title:
+                    type: string
+                  status:
+                    type: integer
+                  detail:
+                    type: string
+                  code:
+                    type: string
+                  requestId:
+                    type: string
+                  bayAvailable:
+                    type: boolean
+                  technicianAvailable:
+                    type: boolean
+        "404":
+          description: Default Response
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                required:
+                  - type
+                  - title
+                  - status
+                  - code
+                  - requestId
+                properties:
+                  type:
+                    type: string
+                  title:
+                    type: string
+                  status:
+                    type: integer
+                  detail:
+                    type: string
+                  code:
+                    type: string
+                  requestId:
+                    type: string
+                  bayAvailable:
+                    type: boolean
+                  technicianAvailable:
+                    type: boolean
+        "409":
+          description: Default Response
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                required:
+                  - type
+                  - title
+                  - status
+                  - code
+                  - requestId
+                properties:
+                  type:
+                    type: string
+                  title:
+                    type: string
+                  status:
+                    type: integer
+                  detail:
+                    type: string
+                  code:
+                    type: string
+                  requestId:
+                    type: string
+                  bayAvailable:
+                    type: boolean
+                  technicianAvailable:
+                    type: boolean
+        "422":
+          description: Default Response
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                required:
+                  - type
+                  - title
+                  - status
+                  - code
+                  - requestId
+                properties:
+                  type:
+                    type: string
+                  title:
+                    type: string
+                  status:
+                    type: integer
+                  detail:
+                    type: string
+                  code:
+                    type: string
+                  requestId:
+                    type: string
+                  bayAvailable:
+                    type: boolean
+                  technicianAvailable:
+                    type: boolean
+        "500":
+          description: Default Response
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                required:
+                  - type
+                  - title
+                  - status
+                  - code
+                  - requestId
+                properties:
+                  type:
+                    type: string
+                  title:
+                    type: string
+                  status:
+                    type: integer
+                  detail:
+                    type: string
+                  code:
+                    type: string
+                  requestId:
+                    type: string
+                  bayAvailable:
+                    type: boolean
+                  technicianAvailable:
+                    type: boolean
+        "503":
+          description: Default Response
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                required:
+                  - type
+                  - title
+                  - status
+                  - code
+                  - requestId
+                properties:
+                  type:
+                    type: string
+                  title:
+                    type: string
+                  status:
+                    type: integer
+                  detail:
+                    type: string
+                  code:
+                    type: string
+                  requestId:
+                    type: string
+                  bayAvailable:
+                    type: boolean
+                  technicianAvailable:
+                    type: boolean
+  /appointments/{id}:
+    get:
+      summary: Read an appointment
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          in: path
+          name: id
+          required: true
+      responses:
+        "200":
+          description: Default Response
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - id
+                  - dealershipId
+                  - customerId
+                  - vehicleId
+                  - serviceTypeId
+                  - technicianId
+                  - bayId
+                  - startTime
+                  - endTime
+                  - status
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  dealershipId:
+                    type: string
+                    format: uuid
+                  customerId:
+                    type: string
+                    format: uuid
+                  vehicleId:
+                    type: string
+                    format: uuid
+                  serviceTypeId:
+                    type: string
+                    format: uuid
+                  technicianId:
+                    type: string
+                    format: uuid
+                  bayId:
+                    type: string
+                    format: uuid
+                  startTime:
+                    type: string
+                    format: date-time
+                  endTime:
+                    type: string
+                    format: date-time
+                  status:
+                    type: string
+                    enum:
+                      - CONFIRMED
+                      - CANCELLED
+        "400":
+          description: Default Response
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                required:
+                  - type
+                  - title
+                  - status
+                  - code
+                  - requestId
+                properties:
+                  type:
+                    type: string
+                  title:
+                    type: string
+                  status:
+                    type: integer
+                  detail:
+                    type: string
+                  code:
+                    type: string
+                  requestId:
+                    type: string
+                  bayAvailable:
+                    type: boolean
+                  technicianAvailable:
+                    type: boolean
+        "404":
+          description: Default Response
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                required:
+                  - type
+                  - title
+                  - status
+                  - code
+                  - requestId
+                properties:
+                  type:
+                    type: string
+                  title:
+                    type: string
+                  status:
+                    type: integer
+                  detail:
+                    type: string
+                  code:
+                    type: string
+                  requestId:
+                    type: string
+                  bayAvailable:
+                    type: boolean
+                  technicianAvailable:
+                    type: boolean
+        "500":
+          description: Default Response
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                required:
+                  - type
+                  - title
+                  - status
+                  - code
+                  - requestId
+                properties:
+                  type:
+                    type: string
+                  title:
+                    type: string
+                  status:
+                    type: integer
+                  detail:
+                    type: string
+                  code:
+                    type: string
+                  requestId:
+                    type: string
+                  bayAvailable:
+                    type: boolean
+                  technicianAvailable:
+                    type: boolean
+    delete:
+      summary: Cancel an appointment
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          in: path
+          name: id
+          required: true
+      responses:
+        "204":
+          description: Cancelled
+        "400":
+          description: Default Response
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                required:
+                  - type
+                  - title
+                  - status
+                  - code
+                  - requestId
+                properties:
+                  type:
+                    type: string
+                  title:
+                    type: string
+                  status:
+                    type: integer
+                  detail:
+                    type: string
+                  code:
+                    type: string
+                  requestId:
+                    type: string
+                  bayAvailable:
+                    type: boolean
+                  technicianAvailable:
+                    type: boolean
+        "404":
+          description: Default Response
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                required:
+                  - type
+                  - title
+                  - status
+                  - code
+                  - requestId
+                properties:
+                  type:
+                    type: string
+                  title:
+                    type: string
+                  status:
+                    type: integer
+                  detail:
+                    type: string
+                  code:
+                    type: string
+                  requestId:
+                    type: string
+                  bayAvailable:
+                    type: boolean
+                  technicianAvailable:
+                    type: boolean
+        "409":
+          description: Default Response
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                required:
+                  - type
+                  - title
+                  - status
+                  - code
+                  - requestId
+                properties:
+                  type:
+                    type: string
+                  title:
+                    type: string
+                  status:
+                    type: integer
+                  detail:
+                    type: string
+                  code:
+                    type: string
+                  requestId:
+                    type: string
+                  bayAvailable:
+                    type: boolean
+                  technicianAvailable:
+                    type: boolean
+        "500":
+          description: Default Response
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                required:
+                  - type
+                  - title
+                  - status
+                  - code
+                  - requestId
+                properties:
+                  type:
+                    type: string
+                  title:
+                    type: string
+                  status:
+                    type: integer
+                  detail:
+                    type: string
+                  code:
+                    type: string
+                  requestId:
+                    type: string
+                  bayAvailable:
+                    type: boolean
+                  technicianAvailable:
+                    type: boolean
+  /availability:
+    get:
+      summary: "Bookable start times on a date (advisory: booking re-checks)"
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          in: query
+          name: dealershipId
+          required: true
+        - schema:
+            type: string
+            format: uuid
+          in: query
+          name: serviceTypeId
+          required: true
+        - schema:
+            type: string
+            format: date
+          in: query
+          name: date
+          required: true
+          description: Local date at the dealership
+        - schema:
+            type: string
+            format: uuid
+          in: query
+          name: vehicleId
+          required: false
+          description: Adds vehicleBusy to each slot
+      responses:
+        "200":
+          description: Default Response
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - slots
+                properties:
+                  slots:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - startTime
+                        - endTime
+                      properties:
+                        startTime:
+                          type: string
+                          format: date-time
+                        endTime:
+                          type: string
+                          format: date-time
+                        vehicleBusy:
+                          type: boolean
+        "400":
+          description: Default Response
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                required:
+                  - type
+                  - title
+                  - status
+                  - code
+                  - requestId
+                properties:
+                  type:
+                    type: string
+                  title:
+                    type: string
+                  status:
+                    type: integer
+                  detail:
+                    type: string
+                  code:
+                    type: string
+                  requestId:
+                    type: string
+                  bayAvailable:
+                    type: boolean
+                  technicianAvailable:
+                    type: boolean
+        "404":
+          description: Default Response
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                required:
+                  - type
+                  - title
+                  - status
+                  - code
+                  - requestId
+                properties:
+                  type:
+                    type: string
+                  title:
+                    type: string
+                  status:
+                    type: integer
+                  detail:
+                    type: string
+                  code:
+                    type: string
+                  requestId:
+                    type: string
+                  bayAvailable:
+                    type: boolean
+                  technicianAvailable:
+                    type: boolean
+        "500":
+          description: Default Response
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                required:
+                  - type
+                  - title
+                  - status
+                  - code
+                  - requestId
+                properties:
+                  type:
+                    type: string
+                  title:
+                    type: string
+                  status:
+                    type: integer
+                  detail:
+                    type: string
+                  code:
+                    type: string
+                  requestId:
+                    type: string
+                  bayAvailable:
+                    type: boolean
+                  technicianAvailable:
+                    type: boolean
+  /schedule:
+    get:
+      summary: Workshop occupancy for one day (no customer data)
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          in: query
+          name: dealershipId
+          required: true
+        - schema:
+            type: string
+            format: date
+          in: query
+          name: date
+          required: true
+      responses:
+        "200":
+          description: Default Response
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - timezone
+                  - opensAt
+                  - closesAt
+                  - bays
+                  - technicians
+                  - appointments
+                properties:
+                  timezone:
+                    type: string
+                  opensAt:
+                    type: string
+                  closesAt:
+                    type: string
+                  bays:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - id
+                        - name
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                        name:
+                          type: string
+                  technicians:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - id
+                        - name
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                        name:
+                          type: string
+                  appointments:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - id
+                        - bayId
+                        - technicianId
+                        - serviceName
+                        - startTime
+                        - endTime
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                        bayId:
+                          type: string
+                          format: uuid
+                        technicianId:
+                          type: string
+                          format: uuid
+                        serviceName:
+                          type: string
+                        startTime:
+                          type: string
+                          format: date-time
+                        endTime:
+                          type: string
+                          format: date-time
+        "400":
+          description: Default Response
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                required:
+                  - type
+                  - title
+                  - status
+                  - code
+                  - requestId
+                properties:
+                  type:
+                    type: string
+                  title:
+                    type: string
+                  status:
+                    type: integer
+                  detail:
+                    type: string
+                  code:
+                    type: string
+                  requestId:
+                    type: string
+                  bayAvailable:
+                    type: boolean
+                  technicianAvailable:
+                    type: boolean
+        "404":
+          description: Default Response
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                required:
+                  - type
+                  - title
+                  - status
+                  - code
+                  - requestId
+                properties:
+                  type:
+                    type: string
+                  title:
+                    type: string
+                  status:
+                    type: integer
+                  detail:
+                    type: string
+                  code:
+                    type: string
+                  requestId:
+                    type: string
+                  bayAvailable:
+                    type: boolean
+                  technicianAvailable:
+                    type: boolean
+        "500":
+          description: Default Response
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                required:
+                  - type
+                  - title
+                  - status
+                  - code
+                  - requestId
+                properties:
+                  type:
+                    type: string
+                  title:
+                    type: string
+                  status:
+                    type: integer
+                  detail:
+                    type: string
+                  code:
+                    type: string
+                  requestId:
+                    type: string
+                  bayAvailable:
+                    type: boolean
+                  technicianAvailable:
+                    type: boolean
+  /health:
+    get:
+      summary: Liveness
+      responses:
+        "200":
+          description: Default Response
+  /ready:
+    get:
+      summary: "Readiness: database reachable"
+      responses:
+        "200":
+          description: Default Response
