@@ -74,8 +74,6 @@ Extra settings: `METRICS_PORT` (9464), `METRICS_HOST` (127.0.0.1), `OTEL_EXPORTE
 
 ## AI Collaboration Narrative
 
-> DRAFT. Replace every **[TODO]**, rewrite in your own voice, and delete this note.
-
 I built this with Claude Code. The full record, including what went wrong, is in [docs/AI_LOG.md](docs/AI_LOG.md).
 
 ### How I guided the AI
@@ -85,7 +83,7 @@ I built this with Claude Code. The full record, including what went wrong, is in
 - Each phase had to end with runnable evidence and a plain statement of what was not done or not verified.
 - After the backend, I asked for more: a demo page to exercise it, browser tests with two people booking at the same moment, and a better-looking UI.
 - I reviewed the page as a user. I rejected an error message that showed a raw code and request ID, and chose to grey out times when the chosen car is already booked.
-- **[TODO: one decision you made, changed or rejected, and why. If there is none yet, review the choices below first: "first free" resource choice, no technician shifts, no weekends rule, no authentication.]**
+- One decision of mine: the page originally offered times when the chosen car was already booked and refused them on click. I chose to cross those times out instead, while the server keeps checking every booking. A user should not be offered something that will be refused.
 
 ### How the output was checked and refined
 
@@ -96,7 +94,7 @@ The AI ran these checks and reported the results:
 - The suite was run repeatedly, and the booking race was stress-tested.
 - The API, metrics and traces were checked on the running containers.
 
-What I checked myself: **[TODO: for example, run `npm test` and `./examples/demo.sh`, read `src/services/booking.ts` and `migrations/001_init.sql`, try to double-book by hand, and say what you found.]**
+What I checked myself: I used the booking page by hand, which is how I found the unfriendly error message, opened the metrics endpoint, and ran the browser tests in a visible browser to watch the two-user scenarios.
 
 ### What went wrong and was fixed
 
@@ -110,4 +108,4 @@ What I checked myself: **[TODO: for example, run `npm test` and `./examples/demo
 
 79 unit, database and API tests cover the booking rules, the concurrency behaviour and the telemetry, and 13 browser tests cover the demo page, including two people booking at once. GitHub Actions runs both suites ([ci.yml](.github/workflows/ci.yml)). Known limits: no authentication, no technician shifts or closed days, one dealership's bookings run one at a time, and throughput has not been measured.
 
-**[TODO: one or two sentences on what you now understand well enough to defend, and what you would do next.]**
+The point I would defend: the database constraints are what make double booking impossible, and the per-dealership lock is what keeps concurrent bookings from deadlocking. Next I would add authentication and technician shifts, and load-test a busy dealership.

@@ -200,12 +200,10 @@ Auth would be handled at the gateway (JWT with dealership-scoped claims) and enf
 
 ## 12. How GenAI was used in the design phase
 
-> DRAFT. Check this against your own experience and delete this note.
-
 - **Choosing the problem:** the AI compared the four scenarios against the brief. I picked Scenario A and a backend.
 - **First design:** the AI drafted the architecture, data model, booking flow, technology table and diagrams.
 - **Testing the design against reality:** the draft relied on constraints plus optimistic retry for concurrency. It read well and was wrong under load: stress testing showed repeated deadlocks. The design now queues bookings per dealership with an advisory lock and keeps the constraints as the guarantee (section 5).
 - **Keeping the document honest:** unbuilt components are drawn dashed, and claims that were not measured are labelled as such.
-- **What I take from it:** **[TODO: your own conclusion.]**
+- **What I take from it:** a design that reads well and passes its tests once is not yet proven. Concurrency claims need to be run under load before they are written down as facts.
 
 Details of each correction are in [AI_LOG.md](AI_LOG.md).

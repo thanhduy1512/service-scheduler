@@ -11,8 +11,8 @@ jobs:
     runs-on: ubuntu-latest # has Docker (for Testcontainers) and Google Chrome (for Playwright)
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
