@@ -19,16 +19,17 @@ Scenario A (Domain: Ownership). Backend implementation, REST API, PostgreSQL.
 
 ```mermaid
 flowchart LR
-    Client["Client (web, mobile, test harness)"] -->|HTTPS| GW["API gateway / load balancer"]
-    GW --> API1["Scheduler API (stateless)"]
-    GW --> API2["Scheduler API (stateless)"]
+    Client["Client (web, mobile, test harness)"] -->|HTTP| API1["Scheduler API (stateless)"]
+    Client -.->|"HTTPS (future)"| GW["API gateway / load balancer (future)"]
+    GW -.-> API1
+    GW -.-> API2["More API instances (future)"]
     API1 --> DB[("PostgreSQL primary")]
-    API2 --> DB
+    API2 -.-> DB
     API1 -.->|"availability reads (future)"| RR[("Read replica")]
     API1 -.->|"short-TTL cache (future)"| Cache[("Redis")]
     DB -.->|"replication (future)"| RR
     API1 -->|"OTLP traces"| Jaeger["Jaeger (or any OTLP collector)"]
-    API2 --> Jaeger
+    API2 -.-> Jaeger
     Prom["Prometheus (future)"] -.->|"scrape /metrics"| API1
     Prom -.-> API2
     API1 -->|"stdout JSON logs"| Logs["Container log output"]
@@ -133,7 +134,7 @@ The full contract is in `openapi.yaml`, generated from the route schemas and che
 
 | Choice | Why | Alternative considered |
 |---|---|---|
-| **TypeScript on Node.js** | One typed language, strong ecosystem for schemas and OpenAPI generation. | Python and FastAPI: equally valid, chosen less for familiarity reasons than for typed request schemas. |
+| **TypeScript on Node.js** | One typed language, strong ecosystem for schemas and OpenAPI generation. | Python and FastAPI: equally valid. TypeScript was picked for typed request schemas. |
 | **Fastify** | Fast, schema-first validation, built-in structured logging (pino), small surface. | NestJS: more structure but more ceremony for a project this size. |
 | **PostgreSQL 16** | Range types and exclusion constraints give database-enforced no-overlap rules, which is the core correctness need. | MySQL lacks range exclusion constraints. A NoSQL store would push the overlap logic into the app and make it racy. |
 | **SQL migrations plus a thin query layer** | Exclusion constraints are Postgres-specific DDL and are clearer in plain SQL than hidden behind an ORM. | Full ORM: faster to start, hides the part that matters most. |
@@ -144,7 +145,7 @@ The full contract is in `openapi.yaml`, generated from the route schemas and che
 
 ## 8. Observability strategy
 
-**Logging.** JSON to stdout (pino). Every line carries `requestId`, and booking lines carry `dealershipId`, `serviceTypeId` and `outcome`. No personal data in logs: customer details are referenced by ID only.
+**Logging.** JSON to stdout (pino). Every line carries `requestId`, booking lines carry `outcome`, and successful ones also carry `dealershipId` and `serviceTypeId`. No personal data in logs: customer details are referenced by ID only.
 
 **Metrics (RED plus domain).** Served in Prometheus format on a separate port (9464), so they are not exposed with the API.
 - Rate and errors: `http_requests_total{method,route,status}`. `route` is the template, never the raw URL.

@@ -2,7 +2,7 @@
 
 Backend for booking vehicle service appointments. A booking is confirmed only when a **service bay** and a **qualified technician** are both free for the whole service duration.
 
-Status: **Phase 5 done (metrics and tracing).** See [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md).
+See [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md).
 
 ## Run
 
@@ -82,7 +82,7 @@ I built this with Claude Code. The full record, including what went wrong, is in
 - I had it plan the work in phases (design, schema, booking logic, API, observability) and started each phase myself once the previous one had reported back.
 - Each phase had to end with runnable evidence and a plain statement of what was not done or not verified.
 - After the backend, I asked for more: a demo page to exercise it, browser tests with two people booking at the same moment, and a better-looking UI.
-- I reviewed the page as a user. I rejected an error message that showed a raw code and request ID, and chose to grey out times when the chosen car is already booked.
+- I reviewed the page as a user and rejected an error message that showed a raw code and request ID.
 - One decision of mine: the page originally offered times when the chosen car was already booked and refused them on click. I chose to cross those times out instead, while the server keeps checking every booking. A user should not be offered something that will be refused.
 
 ### How the output was checked and refined
